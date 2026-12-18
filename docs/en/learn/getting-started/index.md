@@ -39,4 +39,4 @@ The only official Anchor download locations are [anchorwallet.io](https://anchor
 ## Staying Safe
 
 - [Security and recovery](/learn/getting-started/security-and-recovery)
-- [My Cloud Wallet troubleshooting](/learn/getting-started/mycloudwallet/troubleshooting)
+- [My Cloud Wallet troubleshooting](https://docs.mycloudwallet.com/guides/troubleshooting)
