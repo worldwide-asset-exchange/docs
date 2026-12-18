@@ -19,7 +19,7 @@ Got an idea? Start here:
 - Approved & In Progress: Upon approval, funding is distributed in stages as milestones are met.
 - Final Completion: Once your work is complete and deliverables are validated, the final payout is made.
 
-<ActionHighlight label="Learn how to submit a proposal" href="/create/wax-labs/how-to-submit" />
+<a class="action-highlight" href="/create/wax-labs/how-to-submit">Learn how to submit a proposal ↗</a>
 
 ## Resources
 - [WAX Labs](https://labs.wax.io)

@@ -5,7 +5,7 @@ order: 42
 
 # Acceso a Tu API Local
 
-La red principal de WAX expone un conjunto de puntos finales de API de **nodeos** (API RPC), lo que te permite interactuar con la Blockchain de WAX. Comúnmente conocidos como [chain-api-url](/es/operate/wax-infrastructure/#public-and-free-api-service-providers)
+La red principal de WAX expone un conjunto de puntos finales de API de **nodeos** (API RPC), lo que te permite interactuar con la Blockchain de WAX. Comúnmente conocidos como [chain-api-url](/es/build/wax-api-services/#apis-publicas)
 
 Ahora que tienes un nodo local ejecutándose en tu servidor de desarrollo local, estos puntos finales pueden ser accesibles desde tu dirección IP local: `http://127.0.0.1:8888`. Este punto final de API se inicializa cuando pasas el parámetro `plugin eosio::chain_api_plugin` a **nodeos**.
 

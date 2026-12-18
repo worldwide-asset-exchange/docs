@@ -66,7 +66,7 @@ To modify the **hello-world** scripts to deploy your smart contract:
     Save the file.
 
 :::tip
-`NODEOS_URL` is the only optional parameter. Its default value is the mainnet deployment address [chain-api-url](/operate/wax-infrastructure/#public-and-free-api-service-providers/.  
+`NODEOS_URL` is the only optional parameter. Its default value is the mainnet deployment address [chain-api-url](/build/wax-api-services/#free-public-api-discovery).
 :::
 
 Once these changes have been made, you're ready to use the `make` scripts to build and deploy your smart contract.

@@ -1,5 +1,5 @@
 ---
-título: Corregir Bloques Perdidos en WAX Hyperion Full History
+title: Corregir Bloques Perdidos en WAX Hyperion Full History
 ---
 
 Indexar inicialmente la red principal de WAX completa desde el bloque de génesis llevará tiempo y puede ser bastante pesado en términos de recursos de hardware, lo que puede causar pausas o interrupciones en el proceso de indexación. Además, si has seguido nuestra sugerencia de indexar rangos de bloques por lotes, es posible que te encuentres con una situación en la que hay huecos en tu conjunto de bloques indexados en el historial completo. 

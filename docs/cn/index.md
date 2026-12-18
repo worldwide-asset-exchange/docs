@@ -6,8 +6,8 @@ hero:
   name: WAX区块链文档
   tagline: 开发者与创作者的枢纽，助力构建、发布并全面掌握WAX、NFT及生态系统的核心知识。
   image: {
-  src: /assets/images/front-cube.png,
-  alt: WAX区块链文档
+    src: /assets/images/front-cube.png,
+    alt: WAX区块链文档
   }
   actions:
   - theme: alt

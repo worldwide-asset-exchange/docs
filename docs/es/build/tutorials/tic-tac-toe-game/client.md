@@ -109,7 +109,7 @@ Ejecuta el siguiente comando en tu terminal dentro del directorio del proyecto:
 docker-compose up --build
 ```
 
-Accede a tu aplicación en `http://localhost:5173` (o el puerto designado como se especifica en tu [docker-compose.yml](docker-compose.yml)).
+Accede a tu aplicación en `http://localhost:5173` (o el puerto designado como se especifica en tu `docker-compose.yml`).
 
 ### 🛑 Terminar Contenedores
 
