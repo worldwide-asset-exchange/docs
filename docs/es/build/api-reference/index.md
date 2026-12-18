@@ -13,13 +13,13 @@ Elige la API que se ajuste a las necesidades de tu aplicación.
 
 Para consultar el estado de la cadena y los datos de cuentas, y usar los métodos RPC de transacciones.
 
-- [API de cadena](/apis/chain-api.htm)
+- [API de cadena](/build/api-reference/chain/)
 
 ### API de AtomicAssets
 
 Para consultar NFTs y otros activos sin recorrer directamente las tablas de la cadena.
 
-- [API de AtomicAssets](/apis/atomic-api.htm)
+- [API de AtomicAssets](/build/api-reference/atomic/)
 
 ### API de historial de Hyperion
 

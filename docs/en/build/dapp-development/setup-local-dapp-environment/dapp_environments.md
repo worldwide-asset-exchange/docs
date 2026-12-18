@@ -18,7 +18,7 @@ Below you'll find WAX versions, URLs, and development environment information.
 
 | Service             | URL                                                                                 | Description                                                                                   |
 | ------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Blockchain URL      | [chain-api-url](/operate/wax-infrastructure/#public-and-free-api-service-providers) | Used to make API calls and deploy your smart contracts to the WAX mainnet.                    |
+| Blockchain URL      | [chain-api-url](/build/wax-api-services/#free-public-api-discovery) | Used to make API calls and deploy your smart contracts to the WAX mainnet.                    |
 | Blockchain P2P | [Antelope Tools](https://antelope-wax.eosphere.io/endpoints), [HerdCheck P2P Seed list](https://herdcheck.blocdraig.com/wax/lists#p2p-seed) | Use a `host:port` address to sync a producer or full node. |
 | Blockchain Explorer | [https://waxblock.io](https://waxblock.io/)                                         | waxblock.io block explorer.                                                                   |
 | WAX Account         | (e.g., Scatter)                                                                     | Create a WAX Blockchain Account.                                                              |

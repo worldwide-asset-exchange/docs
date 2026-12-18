@@ -15,7 +15,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">My Cloud Wallet Banner</h3>
       <p class="card-desc">Submit your banner & get your project prominently featured on the My Cloud Wallet dashboard.</p>
-      <ActionHighlight label="Get Started" href="https://atomicads.io" />
+      <a class="action-highlight" href="https://atomicads.io">Get Started ↗</a>
     </div>
   </div> -->
 
@@ -23,7 +23,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">Community Blogs</h3>
       <p class="card-desc">Blogs are curated and published on WAX.io Medium, shared on Discord and X through official channels. Share your project story and updates.</p>
-      <ActionHighlight label="Get Started" href="https://go.wax.io/blog-submission" />
+      <a class="action-highlight" href="https://go.wax.io/blog-submission">Get Started ↗</a>
     </div>
   </div>
 
@@ -31,7 +31,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">Partnerships</h3>
       <p class="card-desc">Reach out to the WAX team to discuss how they can help make your launch a success on WAX.</p>
-      <ActionHighlight label="Get Started" href="https://go.wax.io/partnership" />
+      <a class="action-highlight" href="https://go.wax.io/partnership">Get Started ↗</a>
     </div>
   </div> -->
 </div>
@@ -72,7 +72,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">Project Rep Role in WAX Discord</h3>
       <p class="card-desc">Apply for the “Project Rep” role by confirming your project’s official account via DM with @WAX_io on X. This sets your representatives apart on the WAX Discord and allows access to some locked channels."</p>
-      <ActionHighlight label="@WAX_io on X" href="https://x.com/WAX_io" />
+      <a class="action-highlight" href="https://x.com/WAX_io">@WAX_io on X ↗</a>
     </div>
   </div>
 </div>
@@ -86,7 +86,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">bountyblok</h3>
       <p class="card-desc">Launch contests & giveaways, distribute NFTs in a few clicks, gift NFTs with personalized email templates, and access enterprise Web3 APIs for secure blockchain integration.</p>
-      <ActionHighlight label="Request Access" href="https://bountyblok.io" />
+      <a class="action-highlight" href="https://bountyblok.io">Request Access ↗</a>
     </div>
   </div>
 
@@ -94,7 +94,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">Taco Tools</h3>
       <p class="card-desc">Swap at the lowest market fees with Taco Swap, and sign transactions everywhere with the Taco Utility App. It's like having WAX in your pocket!</p>
-      <ActionHighlight label="Learn More" href="https://tacocrypto.io" />
+      <a class="action-highlight" href="https://tacocrypto.io">Learn More ↗</a>
     </div>
   </div>
 
@@ -102,79 +102,7 @@ Discover resources to promote your project, build community, and access ecosyste
     <div class="card-body">
       <h3 class="card-title">AtomicAds.io</h3>
       <p class="card-desc">Connect with NFT & Web3 Communities. AtomicAds.io connects advertisers and publishers to NFT & Web3 communities around the world.</p>
-      <ActionHighlight label="Learn More" href="https://atomicads.io" />
+      <a class="action-highlight" href="https://atomicads.io">Learn More ↗</a>
     </div>
   </div>
 </div>
-
-<style>
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 0.5fr));
-  gap: 20px;
-}
-
-.card {
-  position: relative;
-  min-height: 250px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
-  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
-}
-
-/* Optional decorative backdrop if a background image is provided via --bg */
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--bg, none);
-  background-size: cover;
-  background-position: center;
-  filter: blur(10px) saturate(0.9);
-  transform: scale(1.06);
-  pointer-events: none;
-}
-
-/* Subtle legibility gradient (keeps text readable even without an image) */
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.20) 85%);
-  pointer-events: none;
-}
-
-.card-body {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 20px;
-  gap: 12px;
-}
-
-.card-title {
-  margin: 0 !important;
-  font-size: 22px;
-  line-height: 1.1;
-  color: var(--vp-c-text-1);
-}
-
-.card-desc {
-  margin: 0 0 8px !important;
-  color: var(--vp-c-text-2);
-}
-
-.card .action-highlight {
-  margin-top: auto;
-}
-
-@media (max-width: 640px) {
-  .card .action-highlight { width: 100%; }
-}
-</style>

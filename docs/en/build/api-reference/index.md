@@ -1,34 +1,13 @@
 ---
 title: WAX API Reference
-description: Entry points to WAX API documentation
+description: Choose a WAX API for blockchain data, transactions, NFTs or account history.
 ---
 
 # WAX API Reference
 
-Use this section to choose the right API surface for your application.
+<span id="apis"></span>
 
-## APIs
-
-### Chain API
-
-For core chain state, account data, and transaction-facing RPC methods.
-
-- [Chain API](/apis/chain-api.htm)
-
-### AtomicAssets API
-
-For NFT and asset-oriented queries that sit above raw chain tables.
-
-- [AtomicAssets API](/apis/atomic-api.htm)
-
-### Hyperion History API
-
-For historical indexing and richer history-style query workloads.
-
-- [Hyperion History API](/build/api-reference/hyperion-history-api)
-
-### Light API
-
-For lightweight provider-specific read patterns where full history infrastructure is unnecessary.
-
-- [Light API](/build/api-reference/light-api)
+- <span id="chain-api">[Chain API](/build/api-reference/chain/)</span> — Read chain state, look up accounts and submit transactions.
+- <span id="atomicassets-api">[AtomicAssets API](/build/api-reference/atomic/)</span> — Browse NFTs, collections, templates and marketplace data.
+- <span id="hyperion-history-api">[Hyperion History API](/build/api-reference/hyperion-history-api)</span> — Search historical transactions and account activity.
+- <span id="light-api">[Light API](/build/api-reference/light-api)</span> — Look up balances and other account data.

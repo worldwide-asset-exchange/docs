@@ -13,18 +13,18 @@ Esta guía te mostrará cómo crear el contrato del juego de Tictactoe que se ej
 
 ### Lo que aprenderás
 
-- [Cómo Funciona el Juego](/es/build/tutorials/tic-tac-toe-game/client.html#how-to-play)
+- [Cómo Funciona el Juego](/es/build/tutorials/tic-tac-toe-game/client#como-jugar)
 - [Flujo de Desarrollo](#flujo-de-desarrollo)
-    - [Prerrequisitos](#prerrequisitos)
-    - [Construir y Probar](#construir-y-probar)
-    - [Despliegue](#despliegue)
-- [Implementación del Contrato del Juego](#implementación-del-contrato-del-juego)
-    - [Lógica del Juego](#lógica-del-juego)
-    - [Entendiendo el Juego](#entendiendo-el-juego)
-    - [Contrato Inteligente Tres en Raya](#contrato-inteligente-tres-en-raya)
+    - [Prerrequisitos](#_1-prerrequisitos)
+    - [Construir y Probar](#_2-construir-y-probar)
+    - [Despliegue](#_3-despliegue)
+- [Implementación del Contrato del Juego](#implementacion-del-contrato-del-juego)
+    - [Lógica del Juego](#_1-logica-del-juego)
+    - [Entendiendo el Juego](#_2-entendiendo-el-juego)
+    - [Contrato Inteligente Tres en Raya](#_3-contrato-inteligente-tres-en-raya)
     - [Acciones del Contrato](#acciones-del-contrato)
         - [Solicitud de Valores Aleatorios](#solicitando-valores-aleatorios)
-        - [Acción de Movimiento](#acción-de-movimiento)
+        - [Acción de Movimiento](#accion-de-movimiento)
 - [Uso del Contrato de Token](#uso-del-contrato-de-token)
 - [Emisión de Recompensas de Tokens](#emisiones-de-recompensas-de-tokens)
 

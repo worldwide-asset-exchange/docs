@@ -7,7 +7,7 @@ order: 53
 
 WAX-CDT incluye varios comandos **eosio**, construidos alrededor del front-end y la infraestructura de herramientas de <a href="https://clang.llvm.org/" target="_blank">Clang</a>. Esta colección incluye varias herramientas para construir archivos WASM optimizados y de alto rendimiento. Consulta [Opciones de WAX-CDT](/es/build/tools/cdt_options) para más información.
 
-Se recomienda que utilices **cdt-init** para [Crear un Contrato Inteligente](/es/build/dapp-development/wax-cdt/cdt_use.html#compile-hello-world). Esta herramienta proporciona scripts para organizar y construir fácilmente tu proyecto.
+Se recomienda que utilices **cdt-init** para [Crear un Contrato Inteligente](/es/build/dapp-development/wax-cdt/cdt_use#compilar-hola-mundo). Esta herramienta proporciona scripts para organizar y construir fácilmente tu proyecto.
 
 Si estos scripts no satisfacen tus necesidades, también puedes usar el comando **cdt-cpp** para compilar tus contratos inteligentes.
 

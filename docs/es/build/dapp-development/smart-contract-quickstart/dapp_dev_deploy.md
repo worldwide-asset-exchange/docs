@@ -10,7 +10,7 @@ order: 65
 - Compilar tu contrato inteligente
 - Crear una cuenta de blockchain para tu contrato inteligente.-->
 
-En esta guía, usarás **cleos** para desplegar y probar el contrato inteligente wax que creaste y compilaste en el tutorial [Crear un Contrato Inteligente](/es/build/dapp-development/wax-cdt/cdt_use.html#compile-hello-world).
+En esta guía, usarás **cleos** para desplegar y probar el contrato inteligente wax que creaste y compilaste en el tutorial [Crear un Contrato Inteligente](/es/build/dapp-development/wax-cdt/cdt_use#compilar-hola-mundo).
 
 ## Antes de Comenzar
 

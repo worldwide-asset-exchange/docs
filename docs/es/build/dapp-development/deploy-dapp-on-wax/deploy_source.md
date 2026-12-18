@@ -36,7 +36,7 @@ También puedes usar una billetera compatible con EOSIO (por ejemplo, Scatter).
 
     | Parámetro         | Ejemplo                                                        | Descripción                                        |
     |-------------------|----------------------------------------------------------------|----------------------------------------------------|
-    | -u                | -u [chain-api-url](/operate/wax-infrastructure/#public-and-free-api-service-providers) | Esta es la URL de la Blockchain de WAX.            |
+    | -u                | -u [chain-api-url](/es/build/wax-api-services/#apis-publicas) | Esta es la URL de la Blockchain de WAX.            |
     | system            | system                                                         | Envía la acción del contrato del sistema a la Blockchain de WAX. |
     | newaccount        | newaccount                                                     | Comando para crear una nueva cuenta.               |
     | primaryAccount    | waxdappacct1                                                   | Tu Cuenta de Blockchain de WAX autogestionada con WAX apostado. |
@@ -59,7 +59,7 @@ Necesitarás repetir los Pasos 1 y 2 para cada uno de tus contratos.
 
     | Parámetro         | Ejemplo                                                        | Descripción                                        |
     | ----------------- | -------------------------------------------------------------- | -------------------------------------------------- |
-    | -u                | -u [chain-api-url](/es/operate/wax-infrastructure/#public-and-free-api-service-providers/) | Esta es la URL de la Blockchain de WAX.            |
+    | -u                | -u [chain-api-url](/es/build/wax-api-services/#apis-publicas) | Esta es la URL de la Blockchain de WAX.            |
     | contractAccount   | HelloWorld10                                                   | La cuenta de tu contrato inteligente (creada en el Paso 2). |
     | fullPath          | d/wax-blockchain/wax-cdt/my
 

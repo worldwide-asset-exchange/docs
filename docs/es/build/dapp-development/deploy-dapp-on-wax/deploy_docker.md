@@ -69,7 +69,7 @@ Para modificar los scripts de **hello-world** y desplegar tu contrato inteligent
     Guarda el archivo.
 
 :::tip
-`NODEOS_URL` es el único parámetro opcional. Su valor predeterminado es la dirección de despliegue de la mainnet [chain-api-url](/es/operate/wax-infrastructure/#public-and-free-api-service-providers/).  
+`NODEOS_URL` es el único parámetro opcional. Su valor predeterminado es la dirección de despliegue de la mainnet [chain-api-url](/es/build/wax-api-services/#apis-publicas).
 :::
 
 Una vez realizados estos cambios, estarás listo para usar los scripts de `make` para construir y desplegar tu contrato inteligente.

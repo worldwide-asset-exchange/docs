@@ -6,8 +6,8 @@ hero:
   name: WAX Blockchain Documentation
   tagline: The hub for developers and creators to build, launch, and learn everything about WAX, NFTs, and the ecosystem.
   image: {
-  src: /assets/images/front-cube.png,
-  alt: WAX Blockchain Documentation
+    src: /assets/images/front-cube.png,
+    alt: WAX Blockchain Documentation
   }
   actions:
   - theme: alt
