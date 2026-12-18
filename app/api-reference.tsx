@@ -1,38 +1,10 @@
-import {
-    Component,
-    lazy,
-    Suspense,
-    useLayoutEffect,
-    useState,
-    type ReactNode,
-} from 'react';
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import { ChevronDown, Download } from 'lucide-react';
 import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
 import type { ApiCatalog, Endpoint } from './site';
+import { LoadBoundary } from './load-boundary';
 
 const Reference = lazy(() => import('./reference'));
-
-class ReferenceBoundary extends Component<{
-    children: ReactNode;
-    file: string;
-}> {
-    state = { failed: false };
-    static getDerivedStateFromError() {
-        return { failed: true };
-    }
-    render() {
-        return this.state.failed ? (
-            <p role="alert">
-                The interactive reference could not load.{' '}
-                <a className="underline" href={this.props.file}>
-                    View the OpenAPI specification
-                </a>
-            </p>
-        ) : (
-            this.props.children
-        );
-    }
-}
 
 function EndpointRow({
     endpoint: { id, title, operation },
@@ -70,13 +42,22 @@ function EndpointRow({
             </button>
             {open && (
                 <DocsBody className="min-w-0 py-4">
-                    <ReferenceBoundary file={file}>
+                    <LoadBoundary
+                        fallback={
+                            <p role="alert">
+                                The interactive reference could not load.{' '}
+                                <a className="underline" href={file}>
+                                    View the OpenAPI specification
+                                </a>
+                            </p>
+                        }
+                    >
                         <Suspense
                             fallback={<p role="status">Loading schema…</p>}
                         >
                             <Reference {...operation} />
                         </Suspense>
-                    </ReferenceBoundary>
+                    </LoadBoundary>
                 </DocsBody>
             )}
         </div>
@@ -95,17 +76,29 @@ function setEndpoint(url: URL, id: string) {
 export function ApiReference({ api }: { api: ApiCatalog }) {
     const [active, setActive] = useState('');
     useLayoutEffect(() => {
-        function followUrl() {
+        function followUrl(event?: Event) {
             const url = new URL(location.href);
+            // A Back/Forward traversal between inline methods stays in this
+            // document. Fumadocs only restores a given schema root once.
+            const selected = url.searchParams.get('endpoint');
+            if (
+                event?.type === 'popstate' &&
+                selected &&
+                url.searchParams.has('path') &&
+                !document
+                    .getElementById(selected)
+                    ?.querySelector('.endpoint-toggle[aria-expanded="true"]')
+            ) {
+                location.reload();
+                return;
+            }
             const anchor = url.hash.slice(1);
             const target = anchor && document.getElementById(anchor);
             // Search links use heading fragments. Normalize them to the same
             // URL as clicking an endpoint, and clear it on section jumps.
             if (
                 target &&
-                target.matches(
-                    '.endpoint, .api-section h2, .api-section h3, #content [id]',
-                )
+                target.matches('.endpoint, [data-api-group], #content [id]')
             ) {
                 const endpoint = target.matches('.endpoint');
                 setEndpoint(url, endpoint ? anchor : '');
@@ -135,10 +128,17 @@ export function ApiReference({ api }: { api: ApiCatalog }) {
 
     function toggle(id: string) {
         const url = new URL(location.href);
+        // Undo opening a method from the index. Replacing that entry with
+        // another copy of the index would make Back appear to do nothing.
+        if (active === id && history.state?.fromApiIndex) {
+            history.back();
+            return;
+        }
+        const fromApiIndex = !active && !url.hash;
         url.hash = '';
         const next = active === id ? '' : id;
         setEndpoint(url, next);
-        if (next) history.pushState(null, '', url);
+        if (next) history.pushState({ fromApiIndex }, '', url);
         else history.replaceState(history.state, '', url);
         setActive(next);
     }
@@ -161,6 +161,7 @@ export function ApiReference({ api }: { api: ApiCatalog }) {
             {groups.map((group) => (
                 <div key={group.id}>
                     <h2
+                        data-api-group=""
                         id={group.id}
                         className={
                             groups.length === 1

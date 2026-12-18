@@ -57,6 +57,7 @@ export interface ApiCatalog {
 
 export interface Page {
     api?: ApiCatalog;
+    apiBookmarks?: Record<string, string>;
     url: string;
     file: string;
     title: string;

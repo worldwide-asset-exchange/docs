@@ -9,7 +9,7 @@ import { createHighlighter } from 'shiki';
 import type { AdvancedIndex } from 'fumadocs-core/search/server';
 import { gzipSync } from 'node:zlib';
 import { descriptions, catalogs } from './openapi';
-import { language, locales, type Page, type Locale } from '../app/site';
+import { language, locales, origin, type Page, type Locale } from '../app/site';
 
 // Keep VitePress fragment URLs, including numeric prefixes and accented headings.
 function slugify(text: string) {
@@ -146,6 +146,17 @@ export async function readPage(url: string) {
     refresh.remove();
     $('a[href]').each((_, el) => {
         const href = el.attribs.href;
+        if (
+            /^(?:https?:)?\/\//i.test(href) &&
+            new URL(href, origin).origin !== origin
+        ) {
+            el.attribs.target = '_blank';
+            const rel = new Set(el.attribs.rel?.split(/\s+/));
+            el.attribs.rel = [...rel.add('noopener').add('noreferrer')].join(
+                ' ',
+            );
+            return;
+        }
         if (/^(?:[a-z]+:|\/\/)/i.test(href)) return;
         const path = href.split(/[?#]/, 1)[0];
         // Link directly to directory indexes to avoid a redirect on navigation.
@@ -159,7 +170,9 @@ export async function readPage(url: string) {
     $('img[src^="/public/assets/"]').each((_, el) => {
         el.attribs.src = el.attribs.src.slice('/public'.length);
     });
-    const title = meta.title || $('h1').first().text() || url;
+    const title = meta.title || $('h1').first().text().trim();
+    if (!title && !target && !meta.hero)
+        throw new Error('Missing title in ' + file);
     if (!$('h1').length && !meta.hero && !target)
         $.root().prepend($('<h1>').text(title));
     const toc: Page['toc'] = [];
@@ -168,7 +181,16 @@ export async function readPage(url: string) {
         contents: [],
     };
     let heading: string | undefined;
-    $('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id],p,li,td').each((_, el) => {
+    $('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id],p,li,td,pre').each((_, el) => {
+        if (el.name === 'pre') {
+            // Keep code results short and link them to the surrounding section.
+            for (const line of $(el).text().split('\n')) {
+                const content = line.trim();
+                if (/\p{L}/u.test(content))
+                    structuredData.contents.push({ heading, content });
+            }
+            return;
+        }
         const content = $(el)
             .clone()
             .children('ul,ol,pre')
@@ -226,7 +248,7 @@ export async function readPage(url: string) {
         api,
         url,
         file,
-        title,
+        title: title || locales[language(url)].title,
         html: $.html(),
         toc,
         translations,

@@ -3,7 +3,7 @@ title: ¿Por qué WAX?
 order: 2
 ---
 
-### ¿Por qué WAX?
+# ¿Por qué WAX?
 
 WAX es **La Cadena para Todo**, empoderando a creadores, coleccionistas y empresas para prosperar en el mundo de los activos digitales. Con su blockchain escalable y fácil de usar, junto con una comunidad vibrante, WAX te ofrece todo lo que necesitas para construir, intercambiar e innovar en web3.  
 

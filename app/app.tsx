@@ -17,14 +17,51 @@ import {
     type Page,
     type Locale,
 } from './site';
-import { lazy } from 'react';
+import { lazy, useLayoutEffect } from 'react';
 import { ApiReference } from './api-reference';
+import { LoadBoundary } from './load-boundary';
+import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import type { SharedProps } from 'fumadocs-ui/contexts/search';
 
 const Dialog = lazy(() => import('./search'));
 
+function SearchUnavailable({ onOpenChange }: SharedProps) {
+    const { locale } = useI18n();
+    const [message, close, reload] = {
+        en: ['Search could not load.', 'Close', 'Reload page'],
+        es: ['No se pudo cargar la búsqueda.', 'Cerrar', 'Recargar página'],
+        cn: ['无法加载搜索。', '关闭', '重新加载页面'],
+    }[locale === 'es' || locale === 'cn' ? locale : 'en'];
+    return (
+        <dialog
+            ref={(dialog) => dialog?.showModal()}
+            onClose={() => onOpenChange(false)}
+            aria-labelledby="search-error"
+            className="m-auto rounded-xl border bg-fd-background p-6 text-fd-foreground backdrop:bg-black/40"
+        >
+            <p id="search-error">{message}</p>
+            <div className="mt-4 flex justify-end gap-4 text-sm">
+                <button type="button" onClick={() => onOpenChange(false)}>
+                    {close}
+                </button>
+                <button
+                    type="button"
+                    className="font-medium text-fd-primary"
+                    onClick={() => location.reload()}
+                >
+                    {reload}
+                </button>
+            </div>
+        </dialog>
+    );
+}
+
 function Search(props: SharedProps) {
-    return props.open ? <Dialog {...props} /> : null;
+    return props.open ? (
+        <LoadBoundary fallback={<SearchUnavailable {...props} />}>
+            <Dialog {...props} />
+        </LoadBoundary>
+    ) : null;
 }
 
 const languages = [
@@ -106,7 +143,24 @@ function Home({ hero, features, html, url }: Page) {
 }
 
 export function App({ page }: { page: Page }) {
-    const { url, html, updated, file, toc } = page;
+    const { url, html, updated, file, toc, apiBookmarks } = page;
+    // The former combined API page is also reachable through client navigation,
+    // where the browser never executes inline scripts from the fetched HTML.
+    useLayoutEffect(() => {
+        if (!apiBookmarks) return;
+        function followBookmark() {
+            const target = new URL(location.href);
+            const key =
+                target.searchParams.get('endpoint') || target.hash.slice(1);
+            if (apiBookmarks && Object.hasOwn(apiBookmarks, key)) {
+                target.pathname = apiBookmarks[key];
+                location.replace(target);
+            }
+        }
+        followBookmark();
+        window.addEventListener('hashchange', followBookmark);
+        return () => window.removeEventListener('hashchange', followBookmark);
+    }, [apiBookmarks]);
     const locale = language(url);
     const { themeConfig } = locales[locale];
     const layout = {
@@ -115,7 +169,12 @@ export function App({ page }: { page: Page }) {
                 <>
                     <img
                         src="/assets/images/logo.png"
-                        className="wax-logo"
+                        className="wax-logo dark:hidden"
+                        alt="WAX"
+                    />
+                    <img
+                        src="/assets/images/logo.svg"
+                        className="wax-logo hidden dark:block"
                         alt="WAX"
                     />{' '}
                     Docs

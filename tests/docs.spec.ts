@@ -20,6 +20,9 @@ test('pages are styled before hydration and navigation preserves the sidebar', a
     const sidebar = page.locator('#nd-sidebar');
     const learn = sidebar.getByRole('button', { name: 'Learn', exact: true });
     await expect(learn).toHaveCSS('font-weight', '700');
+    await expect(
+        sidebar.getByRole('link', { name: 'Improve These Docs' }),
+    ).toHaveCSS('font-weight', '700');
     await expect(page.locator('#content h1')).toContainText('Core Concepts');
     await expect(
         sidebar.getByRole('link', { name: 'Overview' }).first(),
@@ -50,10 +53,68 @@ test('mobile menu opens translated guides and closes on navigation', async ({
     await page.goto('/es/learn/');
     await page.getByRole('button', { name: 'Open Sidebar' }).click();
     const drawer = page.locator('#nd-sidebar-mobile');
+    await expect(
+        drawer.getByRole('link', { name: 'Crear', exact: true }),
+    ).toHaveCSS('font-weight', '700');
     await drawer.locator('a[href="/es/operate/"]').click();
     await expect(page.locator('#content h1')).toContainText('Operar');
     await expect(drawer).toBeHidden();
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
+});
+
+test('a missing search bundle leaves the article usable', async ({ page }) => {
+    await page.route('**/assets/search-*.js', (route) =>
+        route.fulfill({ status: 404 }),
+    );
+    await page.goto('/build/core-concepts/');
+    await page.keyboard.press('Control+k');
+    const dialog = page.getByRole('dialog', { name: 'Search could not load.' });
+    await expect(
+        dialog.getByRole('button', { name: 'Reload page' }),
+    ).toBeVisible();
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toBeHidden();
+    await page
+        .locator('#content')
+        .getByRole('link', { name: 'Accounts', exact: true })
+        .click();
+    await expect(page).toHaveTitle(/^Accounts /);
+});
+
+test('search includes code samples and opens the matching guide', async ({
+    page,
+}) => {
+    await page.goto('/');
+    await page.keyboard.press('Control+k');
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('input').fill('eosio_assert');
+    await expect(dialog).toContainText('eosio_assert(', { timeout: 15000 });
+    await dialog.locator('input').fill('wallet-plugin-anchor');
+    await expect(dialog).toContainText('wallet-plugin-anchor');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/wharfkit\/howto_react/);
+});
+
+test('article links, headings and dark logo retain their presentation', async ({
+    page,
+}) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/es/learn/about-wax/why-wax');
+    await expect(
+        page.getByRole('heading', { name: /¿Por qué WAX/ }),
+    ).toHaveCount(1);
+    const external = page.locator('#content a[href^="https://"]').first();
+    await expect(external).toHaveAttribute('target', '_blank');
+    await expect(external).toHaveAttribute('rel', /noopener.*noreferrer/);
+    await expect(page.locator('#nd-sidebar .wax-logo:visible')).toHaveAttribute(
+        'src',
+        '/assets/images/logo.svg',
+    );
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('#nd-sidebar .wax-logo:visible')).toHaveAttribute(
+        'src',
+        '/assets/images/logo.png',
+    );
 });
 
 for (const [locale, path, query, result] of [
@@ -158,6 +219,88 @@ test('legacy Cloud Wallet route still reaches its destination', async ({
 });
 
 const reference = '/build/api-reference/';
+test('following schema headings keeps the selected method open', async ({
+    page,
+}) => {
+    for (const [api, endpoint, id] of [
+        ['chain', 'get_account', 'request-body'],
+        ['chain', 'get_account', 'response-body'],
+        ['atomic', 'atomicassets-v1-assets-asset_id-get', 'parameters-path'],
+    ]) {
+        const url = reference + api + '/?endpoint=' + endpoint;
+        await page.goto(url);
+        await page.locator('#' + id + ' a[href="#' + id + '"]').click();
+        await expect(page).toHaveURL(url + '#' + id);
+        await expect(
+            page.locator('#' + endpoint + ' .endpoint-toggle'),
+        ).toHaveAttribute('aria-expanded', 'true');
+        await expect(page.locator('#' + id)).toBeInViewport();
+    }
+});
+
+test('closing a method does not add a duplicate history entry', async ({
+    page,
+}) => {
+    await page.goto('/build/core-concepts/');
+    await page.goto(reference + 'chain/');
+    const method = page.locator('#get_account .endpoint-toggle');
+    for (let i = 0; i < 2; i++) {
+        await method.click();
+        await expect(method).toHaveAttribute('aria-expanded', 'true');
+        await method.click();
+        await expect(method).toHaveAttribute('aria-expanded', 'false');
+    }
+    await page.goBack();
+    await expect(page).toHaveURL('/build/core-concepts/');
+});
+
+test('in-app navigation follows combined API bookmarks', async ({ page }) => {
+    await page.goto('/build/core-concepts/');
+    await page.evaluate(
+        (href) => location.assign(href),
+        reference + '?endpoint=get_account',
+    );
+    await expect(page).toHaveURL(reference + 'chain/?endpoint=get_account');
+    await expect(page.locator('#get_account .endpoint-toggle')).toHaveAttribute(
+        'aria-expanded',
+        'true',
+    );
+    await page.evaluate((href) => location.assign(href), reference + '#assets');
+    await expect(page).toHaveURL(reference + 'atomic/#assets');
+    await expect(page.locator('#assets')).toBeInViewport();
+});
+
+test('schema links restore field highlights across methods and history', async ({
+    page,
+}) => {
+    const deepLink = (endpoint: string, field: string) =>
+        reference +
+        'chain/?endpoint=' +
+        endpoint +
+        '&s-highlight=' +
+        field +
+        '&path=body%00__root#request-body.applicationjson.body';
+    const highlighted = page.locator('.endpoint span.bg-fd-primary');
+    await page.goto(deepLink('get_account', 'account_name'));
+    await expect(highlighted).toHaveText('account_name');
+    await page.evaluate(
+        (href) => location.assign(href),
+        deepLink('get_block', 'block_num_or_id'),
+    );
+    await expect(highlighted).toHaveText('block_num_or_id');
+    await page.goBack();
+    await expect(highlighted).toHaveText('account_name');
+    await page.goForward();
+    await expect(highlighted).toHaveText('block_num_or_id');
+    await page.locator('#get_info .endpoint-toggle').click();
+    await expect(page.locator('#get_info .endpoint-toggle')).toHaveAttribute(
+        'aria-expanded',
+        'true',
+    );
+    await page.goBack();
+    await expect(highlighted).toHaveText('block_num_or_id');
+});
+
 for (const id of ['chain', 'atomic'] as const) {
     const base = reference + id + '/';
     const section = id === 'chain' ? 'chain-api' : 'atomicassets-api';

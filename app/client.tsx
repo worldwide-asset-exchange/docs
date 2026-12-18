@@ -24,6 +24,8 @@ window.navigation?.addEventListener('navigate', (event) => {
     if (
         !event.canIntercept ||
         event.navigationType === 'reload' ||
+        // The schema viewer restores each field path once per document.
+        (url.searchParams.has('endpoint') && url.searchParams.has('path')) ||
         (event.destination.sameDocument &&
             url.pathname === location.pathname) ||
         event.downloadRequest !== null ||

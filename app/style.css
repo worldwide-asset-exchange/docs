@@ -15,9 +15,7 @@
     height: 29px;
     object-fit: contain;
 }
-.dark .wax-logo {
-    content: url('/assets/images/logo.svg');
-}
+:is(#nd-sidebar, #nd-sidebar-mobile) .base-ui-scroll-area-content > a,
 :is(#nd-sidebar, #nd-sidebar-mobile) .base-ui-scroll-area-content > div > button[aria-expanded] {
     font-weight: 700;
 }

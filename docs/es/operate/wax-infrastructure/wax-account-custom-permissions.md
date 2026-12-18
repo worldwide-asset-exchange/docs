@@ -1,5 +1,5 @@
 ---
-título: Permisos Personalizados de Cuentas WAX
+title: Permisos Personalizados de Cuentas WAX
 ---
 
 Tu cuenta de WAX se utiliza para todas las interacciones con la blockchain, todas las acciones requieren una autoridad asociada que típicamente es tu permiso activo de cuenta.

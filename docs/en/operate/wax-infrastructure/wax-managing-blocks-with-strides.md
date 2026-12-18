@@ -1,3 +1,7 @@
+---
+title: Managing WAX Blocks with Strides
+---
+
 The WAX Protocol Network is always growing.. it is constantly increasing it’s users, launching fresh games, adding snappy dApps and trading millions of NFT’s.
 
 For the WAX blockchain, this means more data,  **lots more  _(_**_The current blocks.log at time of writing is_ **_4.2TB)_** .. and all this data has do be stored immutably and publicly, as well as effectively archived so that it may be inspected, queried or replayed all the way back to the genesis block start of the network.

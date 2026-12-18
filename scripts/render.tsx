@@ -50,31 +50,19 @@ export function render(template: string, page: Page) {
             )}
         </>,
     );
-    // Bookmarks from the combined reference can include a schema field as well
-    // as the selected endpoint. Keep both when moving to the API's own page.
-    const bookmarks =
-        url === referenceUrl
-            ? `<script>
-{
-    const routes = ${JSON.stringify(combinedLinks).replaceAll('<', '\\u003c')};
-    const url = new URL(location.href);
-    const key = url.searchParams.get('endpoint') || url.hash.slice(1);
-    if (Object.hasOwn(routes, key)) {
-        url.pathname = routes[key];
-        location.replace(url);
-    }
-}
-</script>`
-            : '';
     const props =
         '<script id="page" type="application/json">' +
-        JSON.stringify(data).replaceAll('<', '\\u003c') +
+        JSON.stringify(
+            url === referenceUrl
+                ? { ...data, apiBookmarks: combinedLinks }
+                : data,
+        ).replaceAll('<', '\\u003c') +
         '</script>';
     return template
         .replace(
             'lang="en"',
             'lang="' + (url.startsWith('/de/') ? 'de' : locale.lang) + '"',
         )
-        .replace('<!--metadata-->', () => metadata + bookmarks + props)
+        .replace('<!--metadata-->', () => metadata + props)
         .replace('<!--app-->', () => renderToString(<App page={page} />));
 }
