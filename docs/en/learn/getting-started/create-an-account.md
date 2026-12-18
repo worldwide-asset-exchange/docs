@@ -22,27 +22,17 @@ My Cloud Wallet walks you through naming during signup. The other methods below 
 
 ## Creation Methods
 
-| Method | Fee | Custody | Best for |
-| --- | --- | --- | --- |
-| [My Cloud Wallet](#my-cloud-wallet) | 5 WAX | Passkey wallet | New users and the simplest path |
-| [Anchor Account Creator](#anchor-account-creator) | $0.99 USD | Your keys | Users who want Anchor from day one |
-| [signupwaxwax transfer](#create-by-transfer) | Paid in WAX | Your keys | Users who already hold WAX on an exchange or another account |
+| Method                                            | Fee         | Custody        | Best for                                                     |
+| ------------------------------------------------- | ----------- | -------------- | ------------------------------------------------------------ |
+| [My Cloud Wallet](#my-cloud-wallet)               | 5 WAX       | Passkey wallet | New users and the simplest path                              |
+| [Anchor Account Creator](#anchor-account-creator) | $0.99 USD   | Your keys      | Users who want Anchor from day one                           |
+| [signupwaxwax transfer](#create-by-transfer)      | Paid in WAX | Your keys      | Users who already hold WAX on an exchange or another account |
 
 ### My Cloud Wallet
 
-My Cloud Wallet is the easiest way to create an account. Signup creates the on-chain account for you and keeps access in the Cloud Wallet passkey flow.
+Follow [Create a wallet](https://docs.mycloudwallet.com/guides/create-a-wallet) to register a sign-in profile, choose a WAX account name, and complete any required payment.
 
-**Fee:** 5 WAX, paid during signup.
-
-1. Open [My Cloud Wallet](https://www.mycloudwallet.com)
-2. Choose to create a new account
-3. Save your 12-word mnemonic phrase securely and offline
-4. Verify the requested recovery words
-5. Choose your 12-character WAX account name
-6. Create a passkey on your device or phone
-7. Pay the **5 WAX** account creation fee when prompted
-
-After that, you can use the account in My Cloud Wallet. For the full wallet guide, see [My Cloud Wallet](/learn/getting-started/mycloudwallet/).
+If you already have a legacy Cloud Wallet, [migrate your existing account](https://docs.mycloudwallet.com/guides/migration) to keep its name and assets.
 
 ### Anchor Account Creator
 

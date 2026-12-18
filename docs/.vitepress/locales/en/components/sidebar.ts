@@ -50,21 +50,6 @@ export default [
                     {
                         text: 'My Cloud Wallet',
                         link: '/learn/getting-started/mycloudwallet/',
-                        collapsed: true,
-                        items: [
-                            {
-                                text: 'Migration Guide',
-                                link: '/learn/getting-started/mycloudwallet/migration',
-                            },
-                            {
-                                text: 'Troubleshooting',
-                                link: '/learn/getting-started/mycloudwallet/troubleshooting',
-                            },
-                            {
-                                text: 'Claim Account',
-                                link: '/learn/getting-started/mycloudwallet/claim-account',
-                            },
-                        ],
                     },
                     {
                         text: 'Anchor',
